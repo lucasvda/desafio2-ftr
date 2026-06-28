@@ -93,10 +93,11 @@ export function Transactions() {
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Transações</h1>
-          <p className="text-sm text-gray-500">Gerencie todas as suas transações financeiras</p>
+          <p className="text-sm text-gray-500 mt-1">Gerencie todas as suas transações financeiras</p>
         </div>
         <Button onClick={() => setShowModal(true)}>
           <Plus size={16} className="mr-2" />
@@ -153,66 +154,68 @@ export function Transactions() {
           />
         </Card>
       ) : (
-        <Card className="!p-0 overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-100">
-                <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-6 py-3">Descrição</th>
-                <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3">Data</th>
-                <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3">Categoria</th>
-                <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3">Tipo</th>
-                <th className="text-right text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3">Valor</th>
-                <th className="text-right text-xs font-medium text-gray-400 uppercase tracking-wider px-6 py-3">Ações</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-50">
-              {transactions.map((t) => (
-                <tr key={t.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center flex-shrink-0">
-                        <CategoryIcon icon={t.category.icon} color={t.category.color} size={16} />
-                      </div>
-                      <span className="text-sm font-medium text-gray-900">{t.title}</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-sm text-gray-500">{formatDate(t.date)}</td>
-                  <td className="px-4 py-4">
-                    <Badge label={t.category.name} color={t.category.color} />
-                  </td>
-                  <td className="px-4 py-4">
-                    <div className="flex items-center gap-1.5">
-                      {t.type === 'INCOME' ? (
-                        <ArrowUpCircle size={14} className="text-primary-500" />
-                      ) : (
-                        <ArrowDownCircle size={14} className="text-danger-500" />
-                      )}
-                      <span className={`text-xs font-medium ${t.type === 'INCOME' ? 'text-primary-600' : 'text-danger-500'}`}>
-                        {t.type === 'INCOME' ? 'Entrada' : 'Saída'}
-                      </span>
-                    </div>
-                  </td>
-                  <td className={`px-4 py-4 text-sm font-semibold text-right ${t.type === 'INCOME' ? 'text-primary-600' : 'text-danger-500'}`}>
-                    {t.type === 'INCOME' ? '+' : '-'} {formatCurrency(t.amount)}
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center justify-end gap-1">
-                      <button onClick={() => setDeletingId(t.id)} className="p-1.5 text-gray-400 hover:text-danger-500 transition-colors cursor-pointer">
-                        <Trash2 size={16} />
-                      </button>
-                      <button onClick={() => handleEdit(t)} className="p-1.5 text-gray-400 hover:text-primary-700 transition-colors cursor-pointer">
-                        <Pencil size={16} />
-                      </button>
-                    </div>
-                  </td>
+        <Card noPadding>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-175">
+              <thead>
+                <tr className="border-b border-gray-100">
+                  <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-6 py-3">Descrição</th>
+                  <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3 whitespace-nowrap">Data</th>
+                  <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3 whitespace-nowrap">Categoria</th>
+                  <th className="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3 whitespace-nowrap">Tipo</th>
+                  <th className="text-right text-xs font-medium text-gray-400 uppercase tracking-wider px-4 py-3 whitespace-nowrap">Valor</th>
+                  <th className="text-right text-xs font-medium text-gray-400 uppercase tracking-wider px-6 py-3 whitespace-nowrap">Ações</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {transactions.map((t) => (
+                  <tr key={t.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center shrink-0">
+                          <CategoryIcon icon={t.category.icon} color={t.category.color} size={16} />
+                        </div>
+                        <span className="text-sm font-medium text-gray-900 whitespace-nowrap">{t.title}</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-sm text-gray-500 whitespace-nowrap">{formatDate(t.date)}</td>
+                    <td className="px-4 py-4">
+                      <Badge label={t.category.name} color={t.category.color} />
+                    </td>
+                    <td className="px-4 py-4 whitespace-nowrap">
+                      <div className="flex items-center gap-1.5">
+                        {t.type === 'INCOME' ? (
+                          <ArrowUpCircle size={14} className="text-primary-500" />
+                        ) : (
+                          <ArrowDownCircle size={14} className="text-danger-500" />
+                        )}
+                        <span className={`text-xs font-medium ${t.type === 'INCOME' ? 'text-primary-600' : 'text-danger-500'}`}>
+                          {t.type === 'INCOME' ? 'Entrada' : 'Saída'}
+                        </span>
+                      </div>
+                    </td>
+                    <td className={`px-4 py-4 text-sm font-semibold text-right whitespace-nowrap ${t.type === 'INCOME' ? 'text-primary-600' : 'text-danger-500'}`}>
+                      {t.type === 'INCOME' ? '+' : '-'} {formatCurrency(t.amount)}
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center justify-end gap-1">
+                        <button onClick={() => setDeletingId(t.id)} className="p-1.5 text-gray-400 hover:text-danger-500 transition-colors cursor-pointer">
+                          <Trash2 size={16} />
+                        </button>
+                        <button onClick={() => handleEdit(t)} className="p-1.5 text-gray-400 hover:text-primary-700 transition-colors cursor-pointer">
+                          <Pencil size={16} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {/* Pagination */}
           <div className="flex items-center justify-between px-6 py-4 border-t border-gray-100">
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 whitespace-nowrap">
               {((page - 1) * 10) + 1} a {Math.min(page * 10, total)} | {total} resultados
             </span>
             <div className="flex items-center gap-1">

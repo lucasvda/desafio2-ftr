@@ -63,10 +63,11 @@ export function Categories() {
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Categorias</h1>
-          <p className="text-sm text-gray-500">Organize suas transações por categorias</p>
+          <p className="text-sm text-gray-500 mt-1">Organize suas transações por categorias</p>
         </div>
         <Button onClick={() => setShowModal(true)}>
           <Plus size={16} className="mr-2" />
@@ -74,32 +75,36 @@ export function Categories() {
         </Button>
       </div>
 
-      {/* Stats Cards */}
+      {/* Stats Cards — matching Figma: icon left, big number, label below */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
-          <div className="flex items-center gap-3">
-            <Tag size={24} className="text-gray-400" />
+          <div className="flex items-center gap-4">
+            <Tag size={28} className="text-gray-400 shrink-0" />
             <div>
               <p className="text-3xl font-bold text-gray-900">{categories.length}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Total de Categorias</p>
+              <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">Total de Categorias</p>
             </div>
           </div>
         </Card>
         <Card>
-          <div className="flex items-center gap-3">
-            <TrendingUp size={24} className="text-gray-400" />
+          <div className="flex items-center gap-4">
+            <TrendingUp size={28} className="text-gray-400 shrink-0" />
             <div>
               <p className="text-3xl font-bold text-gray-900">{totalTransactions}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Total de Transações</p>
+              <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">Total de Transações</p>
             </div>
           </div>
         </Card>
         <Card>
-          <div className="flex items-center gap-3">
-            {mostUsed && <CategoryIcon icon={mostUsed.icon} color={mostUsed.color} size={24} />}
+          <div className="flex items-center gap-4">
+            {mostUsed ? (
+              <CategoryIcon icon={mostUsed.icon} color={mostUsed.color} size={28} />
+            ) : (
+              <Tag size={28} className="text-gray-400" />
+            )}
             <div>
-              <p className="text-2xl font-bold text-gray-900">{mostUsed?.name || '-'}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider">Categoria Mais Utilizada</p>
+              <p className="text-2xl font-bold text-gray-900 truncate">{mostUsed?.name || '-'}</p>
+              <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">Categoria Mais Utilizada</p>
             </div>
           </div>
         </Card>
@@ -123,10 +128,11 @@ export function Categories() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {categories.map((cat) => (
-            <Card key={cat.id} className="relative">
+            <Card key={cat.id}>
+              {/* Top row: icon + action buttons */}
               <div className="flex items-start justify-between mb-3">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
                   style={{ backgroundColor: `${cat.color}15` }}
                 >
                   <CategoryIcon icon={cat.icon} color={cat.color} size={20} />
@@ -147,11 +153,15 @@ export function Categories() {
                 </div>
               </div>
 
-              <h3 className="text-sm font-semibold text-gray-900 mb-1">{cat.name}</h3>
+              {/* Name */}
+              <h3 className="text-sm font-semibold text-gray-900">{cat.name}</h3>
 
-              <div className="flex items-center justify-between mt-3">
+              {/* Bottom row: badge + count */}
+              <div className="flex items-center justify-between mt-4">
                 <Badge label={cat.name} color={cat.color} />
-                <span className="text-xs text-gray-400">{cat.transactionCount} itens</span>
+                <span className="text-xs text-gray-400 whitespace-nowrap">
+                  {cat.transactionCount} {cat.transactionCount === 1 ? 'item' : 'itens'}
+                </span>
               </div>
             </Card>
           ))}

@@ -19,13 +19,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">{label}</label>
         )}
         <div className="relative">
           <select
             ref={ref}
             className={clsx(
-              'w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 pr-9 text-sm text-gray-900 transition-colors focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 appearance-none cursor-pointer',
+              'w-full rounded-lg border border-gray-300 bg-white pl-3 pr-9 py-2.5 text-sm text-gray-900 transition-colors focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 appearance-none cursor-pointer',
               error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500',
               className,
             )}

@@ -80,7 +80,7 @@ export function CategoryModal({ isOpen, onClose, category }: CategoryModalProps)
       title={isEditing ? 'Editar categoria' : 'Nova categoria'}
       subtitle="Organize suas transações com categorias"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <Input
           label="Título"
           placeholder="Ex. Alimentação"
@@ -88,24 +88,26 @@ export function CategoryModal({ isOpen, onClose, category }: CategoryModalProps)
           {...register('name')}
         />
 
-        <Input
-          label="Descrição"
-          placeholder="Descrição da categoria"
-          {...register('description')}
-        />
-        <p className="text-xs text-gray-400 -mt-3">Opcional</p>
+        <div>
+          <Input
+            label="Descrição"
+            placeholder="Descrição da categoria"
+            {...register('description')}
+          />
+          <p className="mt-1 text-xs text-gray-400">Opcional</p>
+        </div>
 
-        {/* Icon Picker */}
+        {/* Icon Picker — Figma: 9 columns grid */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Ícone</label>
-          <div className="grid grid-cols-9 gap-1.5">
+          <div className="grid grid-cols-9 gap-2">
             {CATEGORY_ICONS.map((icon) => (
               <button
                 key={icon}
                 type="button"
                 onClick={() => setValue('icon', icon)}
                 className={clsx(
-                  'w-9 h-9 rounded-lg flex items-center justify-center transition-all cursor-pointer',
+                  'aspect-square rounded-lg flex items-center justify-center transition-all cursor-pointer',
                   selectedIcon === icon
                     ? 'bg-gray-200 ring-2 ring-primary-500'
                     : 'bg-gray-50 hover:bg-gray-100',
@@ -117,10 +119,10 @@ export function CategoryModal({ isOpen, onClose, category }: CategoryModalProps)
           </div>
         </div>
 
-        {/* Color Picker */}
+        {/* Color Picker — Figma: row of circles */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Cor</label>
-          <div className="flex gap-2">
+          <div className="flex gap-2.5">
             {CATEGORY_COLORS.map((color) => (
               <button
                 key={color.value}

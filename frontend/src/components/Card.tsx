@@ -9,7 +9,7 @@ interface CardProps {
 
 export function Card({ children, className, noPadding }: CardProps) {
   return (
-    <div className={clsx('bg-white rounded-xl border border-gray-200', !noPadding && 'p-6', className)}>
+    <div className={clsx('bg-white rounded-xl border border-gray-200 shadow-sm', !noPadding && 'p-6', className)}>
       {children}
     </div>
   )

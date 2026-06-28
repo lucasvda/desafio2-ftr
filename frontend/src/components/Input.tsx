@@ -13,7 +13,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">{label}</label>
         )}
         <div className="relative">
           {icon && (
@@ -22,9 +22,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             className={clsx(
-              'w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500',
-              icon && 'pl-10',
-              rightIcon && 'pr-10',
+              'w-full rounded-lg border border-gray-300 bg-white py-2.5 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500',
+              icon ? 'pl-10' : 'pl-3',
+              rightIcon ? 'pr-10' : 'pr-3',
               error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500',
               className,
             )}

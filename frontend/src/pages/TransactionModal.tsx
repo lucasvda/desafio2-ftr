@@ -90,15 +90,17 @@ export function TransactionModal({ isOpen, onClose, transaction }: TransactionMo
       title={isEditing ? 'Editar transação' : 'Nova transação'}
       subtitle="Registre sua despesa ou receita"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        {/* Type Toggle */}
-        <div className="flex rounded-lg border border-gray-200 overflow-hidden">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {/* Type Toggle — matching Figma: rounded border, selected has bg */}
+        <div className="grid grid-cols-2 rounded-lg border border-gray-200 overflow-hidden">
           <button
             type="button"
             onClick={() => setValue('type', 'EXPENSE')}
             className={clsx(
-              'flex-1 py-2.5 text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer',
-              selectedType === 'EXPENSE' ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:bg-gray-50',
+              'py-3 text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer border-r border-gray-200',
+              selectedType === 'EXPENSE'
+                ? 'bg-gray-100 text-gray-900'
+                : 'bg-white text-gray-500 hover:bg-gray-50',
             )}
           >
             <span className="w-2 h-2 rounded-full bg-danger-500" />
@@ -108,8 +110,10 @@ export function TransactionModal({ isOpen, onClose, transaction }: TransactionMo
             type="button"
             onClick={() => setValue('type', 'INCOME')}
             className={clsx(
-              'flex-1 py-2.5 text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer',
-              selectedType === 'INCOME' ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:bg-gray-50',
+              'py-3 text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer',
+              selectedType === 'INCOME'
+                ? 'bg-gray-100 text-gray-900'
+                : 'bg-white text-gray-500 hover:bg-gray-50',
             )}
           >
             <span className="w-2 h-2 rounded-full bg-primary-500" />
@@ -124,7 +128,7 @@ export function TransactionModal({ isOpen, onClose, transaction }: TransactionMo
           {...register('title')}
         />
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Input
             label="Data"
             type="date"

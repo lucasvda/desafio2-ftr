@@ -1,11 +1,15 @@
 import { requireAuth } from '../../../middlewares/auth'
 import { CategoryService } from '../services/category.service'
+import { toISOString } from '../../../shared/date'
 import type { GraphQLContext } from '../../../types/context'
 import type { CreateCategoryInput, UpdateCategoryInput } from '../dto/category.dto'
 
 const categoryService = new CategoryService()
 
 export const categoryResolvers = {
+  Category: {
+    createdAt: (parent: { createdAt: unknown }) => toISOString(parent.createdAt),
+  },
   Query: {
     categories: (_: unknown, __: unknown, context: GraphQLContext) => {
       const userId = requireAuth(context)

@@ -1,5 +1,6 @@
 import { requireAuth } from '../../../middlewares/auth'
 import { TransactionService } from '../services/transaction.service'
+import { toISOString } from '../../../shared/date'
 import type { GraphQLContext } from '../../../types/context'
 import type { CreateTransactionInput, UpdateTransactionInput, TransactionFilters } from '../dto/transaction.dto'
 
@@ -12,6 +13,10 @@ interface TransactionArgs {
 }
 
 export const transactionResolvers = {
+  Transaction: {
+    date: (parent: { date: unknown }) => toISOString(parent.date),
+    createdAt: (parent: { createdAt: unknown }) => toISOString(parent.createdAt),
+  },
   Query: {
     transactions: (_: unknown, args: TransactionArgs, context: GraphQLContext) => {
       const userId = requireAuth(context)

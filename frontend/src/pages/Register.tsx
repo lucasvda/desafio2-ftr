@@ -38,12 +38,12 @@ export function Register() {
 
   return (
     <div>
-      <div className="text-center mb-6">
+      <div className="text-center mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Criar conta</h1>
         <p className="text-sm text-gray-500 mt-1">Comece a controlar suas finanças ainda hoje</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <Input
           label="Nome completo"
           placeholder="Seu nome completo"
@@ -85,7 +85,7 @@ export function Register() {
         </Button>
       </form>
 
-      <div className="mt-6">
+      <div className="mt-8">
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-200" />
@@ -95,9 +95,9 @@ export function Register() {
           </div>
         </div>
 
-        <p className="text-center text-sm text-gray-600 mt-4">Já tem uma conta?</p>
+        <p className="text-center text-sm text-gray-600 mt-5">Já tem uma conta?</p>
         <Link to="/login">
-          <Button variant="outline" fullWidth className="mt-2">
+          <Button variant="outline" fullWidth className="mt-3">
             <LogIn size={16} className="mr-2" />
             Fazer login
           </Button>

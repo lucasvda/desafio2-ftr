@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@apollo/client/react'
-import { Mail, Lock, Eye, EyeOff, LogIn } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, UserPlus } from 'lucide-react'
 import { Input } from '@/components/Input'
 import { Button } from '@/components/Button'
 import { useAuth } from '@/contexts/AuthContext'
@@ -38,12 +38,12 @@ export function Login() {
 
   return (
     <div>
-      <div className="text-center mb-6">
+      <div className="text-center mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Fazer login</h1>
         <p className="text-sm text-gray-500 mt-1">Entre na sua conta para continuar</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <Input
           label="E-mail"
           type="email"
@@ -67,12 +67,23 @@ export function Login() {
           {...register('password')}
         />
 
+        {/* Figma: Lembrar-me checkbox + Recuperar senha link */}
+        <div className="flex items-center justify-between">
+          <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+            <input type="checkbox" className="rounded border-gray-300 text-primary-700 focus:ring-primary-500 w-4 h-4" />
+            Lembrar-me
+          </label>
+          <span className="text-sm text-primary-700 font-medium cursor-pointer hover:text-primary-800">
+            Recuperar senha
+          </span>
+        </div>
+
         <Button type="submit" fullWidth size="lg" isLoading={loading}>
           Entrar
         </Button>
       </form>
 
-      <div className="mt-6">
+      <div className="mt-8">
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-200" />
@@ -82,12 +93,12 @@ export function Login() {
           </div>
         </div>
 
-        <p className="text-center text-sm text-gray-600 mt-4">
+        <p className="text-center text-sm text-gray-600 mt-5">
           Ainda não tem uma conta?
         </p>
         <Link to="/register">
-          <Button variant="outline" fullWidth className="mt-2">
-            <LogIn size={16} className="mr-2" />
+          <Button variant="outline" fullWidth className="mt-3">
+            <UserPlus size={16} className="mr-2" />
             Criar conta
           </Button>
         </Link>

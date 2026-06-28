@@ -6,11 +6,13 @@ export function formatCurrency(value: number): string {
 }
 
 export function formatDate(date: string): string {
+  const parsed = /^\d+$/.test(date) ? new Date(Number(date)) : new Date(date)
+  if (isNaN(parsed.getTime())) return date
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
     month: '2-digit',
     year: '2-digit',
-  }).format(new Date(date))
+  }).format(parsed)
 }
 
 export function getInitials(name: string): string {

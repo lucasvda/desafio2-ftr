@@ -49,15 +49,18 @@ export function Profile() {
   if (!user) return null
 
   return (
-    <div className="max-w-md mx-auto mt-8">
-      <Card>
-        <div className="flex flex-col items-center mb-6">
-          <Avatar name={user.name} size="lg" className="mb-3" />
+    <div className="flex justify-center pt-12">
+      <Card className="w-full max-w-md">
+        {/* Avatar + info centered */}
+        <div className="flex flex-col items-center mb-8">
+          <div className="ring-2 ring-gray-200 ring-offset-2 rounded-full mb-4">
+            <Avatar name={user.name} size="lg" />
+          </div>
           <h2 className="text-lg font-semibold text-gray-900">{user.name}</h2>
           <p className="text-sm text-gray-500">{user.email}</p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <Input
             label="Nome completo"
             icon={<User size={18} />}
@@ -81,7 +84,7 @@ export function Profile() {
 
         <div className="mt-4">
           <Button variant="outline" fullWidth onClick={handleLogout}>
-            <LogOut size={16} className="mr-2" />
+            <LogOut size={16} className="mr-2 text-danger-500" />
             Sair da conta
           </Button>
         </div>
